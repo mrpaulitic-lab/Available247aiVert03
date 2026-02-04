@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto Cycling Faceless Short</title>
+
+<style>
+html,body{
+  margin:0;
+  padding:0;
+  background:#000;
+  height:100%;
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+.frame{
+  width:100vw;
+  max-width:420px;
+  height:100vh;
+  max-height:760px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle at top,#111 0%,#000 70%);
+  overflow:hidden;
+  position:relative;
+}
+
+.frame::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity:.08;
+  pointer-events:none;
+}
+
+.stack{
+  text-align:center;
+  padding:30px;
+}
+
+.text{
+  color:#e6e6e6;
+  font-size:1.9rem;
+  font-weight:800;
+  line-height:1.25;
+  margin:28px 0;
+  opacity:0;
+  position:relative;
+}
+
+.text.show{
+  animation:reveal 1s ease forwards;
+}
+
+.text::before,
+.text::after{
+  content:attr(data-text);
+  position:absolute;
+  left:0;
+  width:100%;
+  opacity:.8;
+}
+
+.text::before{
+  color:#ff2a2a;
+  transform:translate(2px,0);
+  clip-path:inset(0 0 60% 0);
+  animation:glitch 2.5s infinite;
+}
+
+.text::after{
+  color:#00ffe1;
+  transform:translate(-2px,0);
+  clip-path:inset(40% 0 0 0);
+  animation:glitch 2s infinite;
+}
+
+@keyframes reveal{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes glitch{
+  0%{clip-path:inset(10% 0 80% 0)}
+  25%{clip-path:inset(40% 0 40% 0)}
+  50%{clip-path:inset(80% 0 5% 0)}
+  75%{clip-path:inset(30% 0 55% 0)}
+  100%{clip-path:inset(60% 0 25% 0)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Heartbeat audio -->
+<audio autoplay loop volume="0.12">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-heartbeat-fast-483.mp3" type="audio/mpeg">
+</audio>
+
+<div class="frame">
+  <div class="stack">
+    <div id="line1" class="text"></div>
+    <div id="line2" class="text"></div>
+    <div id="line3" class="text"></div>
+  </div>
+</div>
+
+<script>
+/*
+EDIT ONLY THIS SECTION TO CLONE NICHES
+Each array = one full clip
+*/
+const textSets = [
+  ["This doesn’t feel urgent", "That’s intentional", "I wrote this down"],
+  ["People didn’t get poorer", "The system changed", "Most people missed it"],
+  ["Nothing was erased", "It was buried", "Pay attention"],
+  ["AI didn’t replace people", "It replaced steps", "Quietly"],
+  ["Nothing collapsed", "It eroded", "Slowly"],
+  ["You weren’t late", "You were distracted", "Think about that"]
+];
+
+let currentSet = 0;
+const line1 = document.getElementById("line1");
+const line2 = document.getElementById("line2");
+const line3 = document.getElementById("line3");
+
+function showText(set){
+  [line1,line2,line3].forEach(el=>{
+    el.classList.remove("show");
+    el.innerText="";
+  });
+
+  setTimeout(()=>{
+    line1.innerText = set[0];
+    line1.dataset.text = set[0];
+    line1.classList.add("show");
+  },300);
+
+  setTimeout(()=>{
+    line2.innerText = set[1];
+    line2.dataset.text = set[1];
+    line2.classList.add("show");
+  },2500);
+
+  setTimeout(()=>{
+    line3.innerText = set[2];
+    line3.dataset.text = set[2];
+    line3.classList.add("show");
+  },5000);
+}
+
+showText(textSets[currentSet]);
+
+setInterval(()=>{
+  currentSet = (currentSet + 1) % textSets.length;
+  showText(textSets[currentSet]);
+}, 9000);
+</script>
+
+</body>
+</html>
